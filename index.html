@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>বাইছারা বাতায়ন</title>
     <meta name="theme-color" content="#1b4332">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
     <link rel="apple-touch-icon" href="./icon-192.png">
     <!-- Google Fonts for Aesthetic Bengali Typography -->
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-green: #1b4332;
@@ -26,7 +26,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Hind Siliguri', sans-serif;
+            font-family: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -2221,6 +2221,247 @@
             object-fit: cover;
             display: block;
         }
+
+        /* === v2026 POLISH & PLAY STORE SAFETY OVERRIDES === */
+        html, body {
+            touch-action: pan-x pan-y;
+            -webkit-text-size-adjust: 100%;
+            font-family: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+        button, input, textarea, select {
+            font-family: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Fix zoomed avatar inside member profile & everywhere */
+        .profile-avatar {
+            width: 84px !important;
+            height: 84px !important;
+            border-radius: 50% !important;
+            overflow: hidden !important;
+            border: 3px solid #1b4332 !important;
+            background: #e8f5e9 !important;
+            box-shadow: 0 4px 12px rgba(27, 67, 50, 0.14);
+        }
+        .profile-avatar img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            object-position: center top !important;
+            display: block !important;
+            border-radius: 50% !important;
+        }
+
+        /* Follow Button & Stats Row on Profile */
+        .profile-follow-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-follow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 20px;
+            border-radius: 999px;
+            border: 1.5px solid #1b4332;
+            background: #1b4332;
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .btn-follow.following {
+            background: #eef6f1;
+            color: #1b4332;
+            border-color: #9ec5ab;
+        }
+        .btn-follow:active {
+            transform: scale(0.97);
+        }
+        .follower-count-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: #f3f4f6;
+            color: #374151;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        /* Complete Modern Community Feed Redesign (Clean Social Card UI) */
+        .post-composer {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            border-radius: 16px !important;
+            padding: 14px !important;
+            margin-bottom: 14px !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+        }
+        .post-card {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            border-left: 1px solid #e5e7eb !important;
+            border-radius: 16px !important;
+            padding: 14px 14px 10px !important;
+            margin-bottom: 12px !important;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+            transition: box-shadow 0.18s ease;
+        }
+        .post-header {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 10px !important;
+            margin-bottom: 10px !important;
+        }
+        .post-author-wrap {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            min-width: 0;
+        }
+        .post-avatar {
+            width: 40px !important;
+            height: 40px !important;
+            min-width: 40px !important;
+            border-radius: 50% !important;
+            overflow: hidden !important;
+            border: 1.5px solid #e5e7eb !important;
+            background: #eef6f1 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-weight: 700 !important;
+            color: #1b4332 !important;
+        }
+        .post-avatar img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            display: block !important;
+        }
+        .post-author-name {
+            font-size: 0.94rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+            text-decoration: none !important;
+            line-height: 1.25 !important;
+        }
+        .post-meta {
+            font-size: 0.76rem !important;
+            color: #6b7280 !important;
+            margin-top: 2px !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            flex-wrap: wrap !important;
+        }
+        .post-tag {
+            font-size: 0.7rem !important;
+            font-weight: 600 !important;
+            padding: 2px 8px !important;
+            border-radius: 999px !important;
+            background: #f0fdf4 !important;
+            color: #166534 !important;
+            border: 1px solid #bbf7d0 !important;
+        }
+        .post-text {
+            font-size: 0.94rem !important;
+            line-height: 1.62 !important;
+            color: #1f2937 !important;
+            margin-bottom: 10px !important;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .post-photo-wrap {
+            margin: 6px 0 10px !important;
+            border-radius: 12px !important;
+            overflow: hidden !important;
+            border: 1px solid #f1f5f9 !important;
+            background: #f8fafc !important;
+        }
+        .post-photo-wrap img {
+            width: 100% !important;
+            max-height: 360px !important;
+            object-fit: cover !important;
+            display: block !important;
+        }
+        .post-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .btn-report-sm {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            color: #6b7280;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-report-sm:active {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fecaca;
+        }
+        .post-actions {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            gap: 8px !important;
+            border-top: 1px solid #f1f5f9 !important;
+            padding-top: 8px !important;
+            margin-top: 4px !important;
+        }
+        /* Normal compact Like & Comment buttons (no giant oversized button!) */
+        .post-action-btn {
+            flex: 0 1 auto !important;
+            height: 34px !important;
+            padding: 0 14px !important;
+            border-radius: 999px !important;
+            border: 1px solid #e5e7eb !important;
+            background: #f8fafc !important;
+            color: #374151 !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 6px !important;
+            cursor: pointer !important;
+            white-space: nowrap !important;
+            transition: all 0.15s ease !important;
+        }
+        .post-action-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+        .post-action-btn.liked {
+            background: #eff6ff !important;
+            border-color: #93c5fd !important;
+            color: #1d4ed8 !important;
+        }
+        .post-action-btn:active {
+            transform: scale(0.96);
+        }
+        .settings-item.delete-danger .settings-title {
+            color: #b91c1c;
+        }
+        .settings-item.delete-danger .settings-icon {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
     </style>
     <!-- OneSignal Web Push SDK (Auto Notifications) -->
     <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
@@ -2611,7 +2852,8 @@
             signInWithEmailAndPassword,
             onAuthStateChanged,
             signOut,
-            sendPasswordResetEmail
+            sendPasswordResetEmail,
+            deleteUser
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import {
             getFirestore,
@@ -2895,6 +3137,11 @@
                 const raw = localStorage.getItem(getNotifStorageKey());
                 notificationsLog = raw ? JSON.parse(raw) : [];
                 if (!Array.isArray(notificationsLog)) notificationsLog = [];
+                const cutoffMs = Date.now() - (24 * 60 * 60 * 1000);
+                notificationsLog = notificationsLog.filter(n => {
+                    const t = n && n.timeIso ? new Date(n.timeIso).getTime() : 0;
+                    return t >= cutoffMs;
+                });
             } catch (_) {
                 notificationsLog = [];
             }
@@ -3052,7 +3299,11 @@
                                 commentsCount: Number(data.commentsCount || 0),
                                 authorId: data.authorId || ""
                             });
-                            if (data.authorId && data.authorId !== currentUser.uid) {
+                            const postTimeMs = data.createdAt && typeof data.createdAt.toDate === "function"
+                                ? data.createdAt.toDate().getTime()
+                                : (data.createdAt ? new Date(data.createdAt).getTime() : 0);
+                            const isRecent24h = postTimeMs > (Date.now() - 24 * 60 * 60 * 1000);
+                            if (isRecent24h && data.authorId && data.authorId !== currentUser.uid) {
                                 addNotificationRecord({
                                     icon: "📢",
                                     title: `${data.authorName || "একজন সদস্য"} পোস্ট করেছেন`,
@@ -4493,13 +4744,28 @@
                     </div>
                     <div class="info-grid">
                         <div class="stat-pill"><strong>২৩৫.৮১</strong><span>বর্গ কিমি আয়তন</span></div>
-                        <div class="stat-pill"><strong>১২টি</strong><span>ইউনিয়ন পরিষদ</span></div>
+                        <div class="stat-pill"><strong>১৩টি</strong><span>ইউনিয়ন পরিষদ</span></div>
                         <div class="stat-pill"><strong>১টি</strong><span>পৌরসভা (কচুয়া)</span></div>
                         <div class="stat-pill"><strong>১৯১৮</strong><span>থানা প্রতিষ্ঠাকাল</span></div>
                     </div>
                     <div class="card-box" style="margin-top:12px;">
                         <h4>কচুয়া উপজেলার ইউনিয়নসমূহ</h4>
-                        <p>১নং সাচার, ২নং পাথৈর, <strong>১৩নং পূর্ব বিতারা</strong>, ৪নং পালাখাল মডেল, ৫নং সহদেবপুর পশ্চিম, ৬নং কচুয়া উত্তর, ৭নং কচুয়া দক্ষিণ, ৮নং কাদলা, ৯নং কড়ইয়া, ১০নং গোহট উত্তর, ১১নং গোহট দক্ষিণ, ১২নং আশরাফপুর।</p>
+                        <p style="font-size:0.86rem; color:#4b5563; margin-bottom:8px;">কচুয়া উপজেলায় মোট ১৩টি ইউনিয়ন রয়েছে (ক্রমানুসারে):</p>
+                        <ol style="margin:0; padding-left:22px; line-height:1.95; font-size:0.93rem; color:#1f2937;">
+                            <li>১নং সাচার ইউনিয়ন</li>
+                            <li>২নং পাথৈর ইউনিয়ন</li>
+                            <li><strong>৩নং বিতারা ইউনিয়ন</strong></li>
+                            <li>৪নং পালাখাল মডেল ইউনিয়ন</li>
+                            <li>৫নং সহদেবপুর (পশ্চিম) ইউনিয়ন</li>
+                            <li>৬নং কচুয়া (উত্তর) ইউনিয়ন</li>
+                            <li>৭নং কচুয়া (দক্ষিণ) ইউনিয়ন</li>
+                            <li>৮নং কাদলা ইউনিয়ন</li>
+                            <li>৯নং কড়ইয়া ইউনিয়ন</li>
+                            <li>১০নং গোহট (উত্তর) ইউনিয়ন</li>
+                            <li>১১নং গোহট (দক্ষিণ) ইউনিয়ন</li>
+                            <li>১২নং আশরাফপুর ইউনিয়ন</li>
+                            <li><strong>১৩নং পূর্ব বিতারা ইউনিয়ন</strong></li>
+                        </ol>
                     </div>
                 `
             },
@@ -4587,9 +4853,9 @@
                     </div>
                     <div id="neighborGrid" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:8px;">
                         <div class="card-box" style="margin:0; text-align:center;">বাইছারা</div>
-                        <div class="card-box" style="margin:0; text-align:center;">আলীয়ারা</div>
                         <div class="card-box" style="margin:0; text-align:center;">সিংআড্ডা</div>
-                        <div class="card-box" style="margin:0; text-align:center;">লইয়ায়ামেহের পাঁচধারা</div>
+                        <div class="card-box" style="margin:0; text-align:center;">লইয়ামেহের পাঁচধারা</div>
+                        <div class="card-box" style="margin:0; text-align:center;">আলীয়ারা</div>
                         <div class="card-box" style="margin:0; text-align:center;">শিলাস্থান</div>
                         <div class="card-box" style="margin:0; text-align:center;">বাতাপুকুরিয়া</div>
                         <div class="card-box" style="margin:0; text-align:center;">হরিপুর</div>
@@ -4839,6 +5105,17 @@
                             </div>
                             <span>›</span>
                         </div>
+                        ${!isGuestMode && currentUser ? `
+                        <div class="settings-item delete-danger" onclick="handleDeleteAccount()">
+                            <div class="settings-item-left">
+                                <div class="settings-icon">🗑️</div>
+                                <div>
+                                    <div class="settings-title">অ্যাকাউন্ট ডিলিট করুন</div>
+                                    <div class="settings-desc">আপনার অ্যাকাউন্ট ও তথ্য স্থায়ীভাবে মুছে ফেলুন</div>
+                                </div>
+                            </div>
+                            <span>›</span>
+                        </div>` : ""}
                         <div class="settings-item danger" onclick="handleLogout()">
                             <div class="settings-item-left">
                                 <div class="settings-icon">🚪</div>
@@ -5432,13 +5709,16 @@
                                     </div>
                                 </div>
                             </div>
-                            ${canDelete ? `<button class="btn-delete-sm" data-post-id="${escapeHTML(post.id)}" onclick="handleDeletePostClick(this)">মুছুন</button>` : ""}
+                            <div class="post-header-actions">
+                                ${canDelete ? `<button class="btn-delete-sm" data-post-id="${escapeHTML(post.id)}" onclick="handleDeletePostClick(this)">মুছুন</button>` : `<button class="btn-report-sm" data-post-id="${escapeHTML(post.id)}" data-author="${escapeHTML(authorName)}" onclick="handleReportPostClick(this)" aria-label="রিপোর্ট">রিপোর্ট</button>`}
+                            </div>
                         </div>
                         ${post.text ? `<div class="post-text">${escapeHTML(post.text)}</div>` : ""}
                         ${postImageHtml}
                         <div class="post-actions">
                             <button class="post-action-btn ${likedByMe ? "liked" : ""}" onclick="togglePostLike('${escapeHTML(post.id)}')" aria-label="লাইক">
-                                👍 ${likesArr.length}
+                                <svg viewBox="0 0 24 24" fill="${likedByMe ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path></svg>
+                                <span>লাইক${likesArr.length ? " • " + toBanglaDigits(likesArr.length) : ""}</span>
                             </button>
                             <button class="post-action-btn" onclick="toggleCommentsSection('${escapeHTML(post.id)}')">
                                 কমেন্ট ${commentCount > 0 ? `(${commentCount})` : ""}
@@ -5899,7 +6179,11 @@
                             ${m.phone ? `<p><strong>মোবাইল:</strong> <a href="tel:${escapeHTML(m.phone)}" style="color:var(--primary-green); font-weight:600;">${escapeHTML(m.phone)}</a></p>` : ""}
                             ${m.email ? `<p style="word-break:break-all;"><strong>ইমেইল:</strong> <a href="mailto:${escapeHTML(m.email)}" style="color:var(--primary-green); font-weight:600;">${escapeHTML(m.email)}</a></p>` : ""}
                         </div>
-                        ${!isMe ? `<button class="btn-primary" data-uid="${escapeHTML(uid)}" data-name="${escapeHTML(name)}" data-online="${isOnline}" onclick="openChatFromBtn(this)">💬 মেসেজ পাঠান</button>` : ""}
+                        <div class="profile-follow-row">
+                            <span class="follower-count-pill" id="followerCountPill_${escapeHTML(uid)}">ফলোয়ার: ${toBanglaDigits(getFollowerCountDisplay(uid, m))}</span>
+                            ${!isMe ? `<button class="btn-follow ${isFollowingUser(uid) ? "following" : ""}" id="followBtn_${escapeHTML(uid)}" data-uid="${escapeHTML(uid)}" onclick="toggleFollowUser(this)">${isFollowingUser(uid) ? "ফলো করা হচ্ছে ✓" : "+ ফলো করুন"}</button>` : ""}
+                        </div>
+                        ${!isMe ? `<button class="btn-primary" style="margin-top:10px;" data-uid="${escapeHTML(uid)}" data-name="${escapeHTML(name)}" data-online="${isOnline}" onclick="openChatFromBtn(this)">মেসেজ পাঠান</button>` : ""}
                     </div>
                     <div class="section-title" style="margin-top:16px;">📝 পোস্টসমূহ (${memberPosts.length})</div>
                     ${postsHtml}
@@ -6194,6 +6478,138 @@
         window.handleLogin = handleLogin;
         window.handleRegister = handleRegister;
         window.handleLogout = handleLogout;
+
+        // === v2026: Disable Pinch/Gesture Zoom ===
+        document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+        document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
+        document.addEventListener("gestureend", (e) => e.preventDefault(), { passive: false });
+
+        // === v2026: Follow System (localStorage + safe Firestore sync) ===
+        function getFollowingStorageKey() {
+            return "baichara_following_" + (currentUser ? currentUser.uid : "guest");
+        }
+        function getFollowingList() {
+            try {
+                const raw = localStorage.getItem(getFollowingStorageKey());
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (_) { return []; }
+        }
+        function isFollowingUser(targetUid) {
+            return getFollowingList().includes(targetUid);
+        }
+        function getFollowerCountDisplay(targetUid, memberData) {
+            const base = Number((memberData && memberData.followersCount) || 0);
+            const localFollow = isFollowingUser(targetUid) ? 1 : 0;
+            try {
+                const synced = JSON.parse(localStorage.getItem("baichara_follower_delta_" + targetUid) || "0");
+                return Math.max(0, base + (synced ? 0 : localFollow));
+            } catch (_) {
+                return Math.max(0, base + localFollow);
+            }
+        }
+        async function toggleFollowUser(btn) {
+            if (!currentUser || isGuestMode) {
+                showToast("ফলো করতে অনুগ্রহ করে লগইন করুন।");
+                return;
+            }
+            const targetUid = btn.getAttribute("data-uid");
+            if (!targetUid || targetUid === currentUser.uid) return;
+            const list = getFollowingList();
+            const already = list.includes(targetUid);
+            const nextList = already ? list.filter(id => id !== targetUid) : [...list, targetUid];
+            try {
+                localStorage.setItem(getFollowingStorageKey(), JSON.stringify(nextList));
+            } catch (_) {}
+            btn.classList.toggle("following", !already);
+            btn.textContent = !already ? "ফলো করা হচ্ছে ✓" : "+ ফলো করুন";
+            const pill = document.getElementById("followerCountPill_" + targetUid);
+            if (pill) {
+                const match = pill.textContent.replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d)).match(/\d+/);
+                const cur = match ? parseInt(match[0], 10) : 0;
+                const updated = Math.max(0, cur + (already ? -1 : 1));
+                pill.textContent = "ফলোয়ার: " + toBanglaDigits(updated);
+            }
+            showToast(!already ? "সদস্যকে ফলো করা হয়েছে।" : "আনফলো করা হয়েছে।");
+            try {
+                await updateDoc(doc(db, "users", currentUser.uid), { following: nextList });
+            } catch (_) {}
+        }
+
+        // === v2026: Report Post (Play Store UGC Safety) ===
+        async function handleReportPostClick(btn) {
+            if (!currentUser || isGuestMode) {
+                showToast("রিপোর্ট করতে অনুগ্রহ করে লগইন করুন।");
+                return;
+            }
+            const postId = btn.getAttribute("data-post-id");
+            const author = btn.getAttribute("data-author") || "সদস্য";
+            const ok = confirm(`আপনি কি "${author}"-এর এই পোস্টটি অ্যাডমিনের কাছে রিপোর্ট করতে চান?`);
+            if (!ok) return;
+            try {
+                await addDoc(collection(db, "reports"), {
+                    postId,
+                    reportedBy: currentUser.uid,
+                    reporterName: currentUserData ? (currentUserData.name || "") : "",
+                    reason: "অ্যাডমিন পর্যালোচনার জন্য রিপোর্ট",
+                    createdAt: new Date().toISOString()
+                });
+            } catch (_) {
+                try {
+                    const r = JSON.parse(localStorage.getItem("baichara_reports") || "[]");
+                    r.push({ postId, reportedAt: new Date().toISOString() });
+                    localStorage.setItem("baichara_reports", JSON.stringify(r));
+                } catch (__) {}
+            }
+            btn.textContent = "রিপোর্ট হয়েছে";
+            btn.disabled = true;
+            showToast("রিপোর্ট জমা হয়েছে। অ্যাডমিন পর্যালোচনা করবেন।");
+        }
+
+        // === v2026: Delete Account (Google Play Store Policy Compliance) ===
+        async function handleDeleteAccount() {
+            if (!currentUser || isGuestMode) return;
+            const step1 = confirm("আপনি কি নিশ্চিতভাবে আপনার অ্যাকাউন্ট ও প্রোফাইল তথ্য স্থায়ীভাবে মুছে ফেলতে চান? এটি আর ফিরিয়ে আনা যাবে না।");
+            if (!step1) return;
+            const uid = currentUser.uid;
+            try {
+                try {
+                    await setDoc(doc(db, "users", uid), {
+                        deleted: true,
+                        name: "মুছে ফেলা সদস্য",
+                        phone: "",
+                        email: "",
+                        photoURL: "",
+                        bio: "",
+                        online: false,
+                        deletedAt: new Date().toISOString()
+                    }, { merge: true });
+                } catch (_) {}
+                await deleteUser(currentUser);
+                try { localStorage.clear(); } catch (_) {}
+                showToast("আপনার অ্যাকাউন্ট সফলভাবে মুছে ফেলা হয়েছে।");
+                closeFeature(true);
+                closeChat(true);
+                currentUser = null;
+                currentUserData = null;
+                isGuestMode = false;
+                const authScreen = document.getElementById("authScreen");
+                if (authScreen) authScreen.style.display = "flex";
+            } catch (err) {
+                if (err && err.code === "auth/requires-recent-login") {
+                    alert("নিরাপত্তার কারণে অ্যাকাউন্ট ডিলিট করার আগে একবার লগআউট করে পুনরায় লগইন করুন, তারপর আবার চেষ্টা করুন।");
+                } else {
+                    alert("অ্যাকাউন্ট ডিলিট করতে সমস্যা হয়েছে। প্রয়োজনে হেল্পলাইনে (+8801731925388) যোগাযোগ করুন।");
+                }
+            }
+        }
+
+        window.toggleFollowUser = toggleFollowUser;
+        window.handleReportPostClick = handleReportPostClick;
+        window.handleDeleteAccount = handleDeleteAccount;
+        window.getFollowerCountDisplay = getFollowerCountDisplay;
+        window.isFollowingUser = isFollowingUser;
+
         window.enterGuestMode = enterGuestMode;
         window.openFeature = openFeature;
         window.closeFeature = closeFeature;
