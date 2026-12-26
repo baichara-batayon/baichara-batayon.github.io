@@ -2855,6 +2855,103 @@
             font-weight: 700;
             margin-left: 6px;
         }
+        .hero-user-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 8px;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            border-radius: 999px;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            position: relative;
+            z-index: 2;
+        }
+        .hero-user-count .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #86efac;
+            display: inline-block;
+        }
+        .saved-accounts-wrap {
+            margin: 10px 0 14px;
+            background: #f8faf9;
+            border: 1px solid #d1e3da;
+            border-radius: 12px;
+            padding: 10px;
+        }
+        .saved-accounts-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #1b4332;
+            margin-bottom: 8px;
+        }
+        .saved-account-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 7px 10px;
+            margin-bottom: 6px;
+        }
+        .saved-account-row:last-child {
+            margin-bottom: 0;
+        }
+        .saved-account-main {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+        }
+        .saved-account-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #1b4332;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .saved-account-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #111827;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .saved-account-id {
+            font-size: 0.74rem;
+            color: #6b7280;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .saved-account-remove {
+            border: none;
+            background: #f3f4f6;
+            color: #6b7280;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
         .btn-secondary-outline {
             width: 100%;
             margin-top: 10px;
@@ -2908,6 +3005,7 @@
                 <p>ইমেইল বা ফোন নম্বর ও ৮ সংখ্যার পাসওয়ার্ড দিন</p>
             </div>
             <div id="loginError" class="error-message"></div>
+            <div id="savedAccountsContainer" class="saved-accounts-wrap" style="display:none;"></div>
             <div class="form-group">
                 <label for="loginIdentifier">ইমেইল বা ফোন নম্বর দিন</label>
                 <input type="text" id="loginIdentifier" class="form-control" placeholder="যেমন: name@gmail.com বা 01XXXXXXXXX" autocomplete="username">
@@ -3073,6 +3171,7 @@
             </div>
             <div class="hero-overlay" aria-hidden="true"></div>
             <h1 class="hero-title">বাইছারা বাতায়ন</h1>
+            <div class="hero-user-count" id="heroUserCount"><span class="live-dot"></span>মোট ব্যবহারকারী: <span id="heroUserCountNum">...</span> জন</div>
         </div>
 
         <div class="quick-action-strip">
@@ -3979,6 +4078,8 @@
 
                         if (docSnap.exists()) {
                             currentUserProfile = docSnap.data();
+                            saveAccountToQuickList(user, currentUserProfile);
+                            try { startTotalUsersCounterListener(); } catch (_) {}
                             document.getElementById("currentUserName").innerText = currentUserProfile.name || "ইউজার";
                             if (currentUserProfile.ward) {
                                 localStorage.setItem("bb_ward_" + user.uid, currentUserProfile.ward);
@@ -4026,6 +4127,7 @@
                 } else {
                     currentUser = null;
                     currentUserProfile = null;
+                    try { renderSavedAccountsList(); } catch (_) {}
                     localStorage.removeItem("bb_auth_hint");
             unbindOneSignalUser();
             stopRealtimeNotifications();
@@ -5302,13 +5404,13 @@
         // --- PERSONALITIES TAB SWITCHER & SEARCH ---
 
         featureData.about = {
-            title: "অ্যাপ সম্পর্কে",
+            title: "About the App",
             html: `
                 <div class="about-card">
                     <div class="about-hero">
                         <div style="font-size:2.4rem; margin-bottom:6px;">🏡</div>
-                        <div class="about-app-name">বাইছারা বাতায়ন</div>
-                        <div style="font-size:0.84rem; color:#555; margin-top:4px;">গ্রামীণ ডিজিটাল তথ্য ও কমিউনিটি পোর্টাল</div>
+                        <div class="about-app-name">Baichara Batayon</div>
+                        <div style="font-size:0.84rem; color:#555; margin-top:4px;">Digital Village Information &amp; Community Portal</div>
                     </div>
                     <div class="about-row">
                         <span class="about-label">Owner &amp; Developed by</span>
@@ -5334,11 +5436,44 @@
                         <span class="about-label">Help Line</span>
                         <span class="about-value"><a href="tel:+8801731925388" style="color:var(--primary-green); text-decoration:none;">+8801731925388</a></span>
                     </div>
-                    <a href="tel:+8801731925388" class="about-helpline-btn">হেল্পলাইনে কল করুন (+8801731925388)</a>
+                    <a href="tel:+8801731925388" class="about-helpline-btn">Call Help Line (+8801731925388)</a>
+                </div>
+
+                <div class="about-card" style="margin-top:14px;">
+                    <h4 style="color:var(--primary-green); font-size:0.96rem; margin-bottom:8px;">Technical Team</h4>
+                    <ol style="margin:0; padding-left:20px; font-size:0.9rem; color:#1f2937; line-height:1.85;">
+                        <li>Tofayel Ahmed Khan</li>
+                        <li>Md. Tarequzzaman Khan</li>
+                        <li>Md. Shahriar Kabir Sadid</li>
+                    </ol>
+                </div>
+
+                <div class="about-card" style="margin-top:12px;">
+                    <h4 style="color:var(--primary-green); font-size:0.96rem; margin-bottom:8px;">Info &amp; Help Team</h4>
+                    <ol style="margin:0; padding-left:20px; font-size:0.9rem; color:#1f2937; line-height:1.85;">
+                        <li>Tahamina Khanam</li>
+                        <li>Sahana Akhtar Khanam</li>
+                        <li>Md.Humayun Kabir</li>
+                        <li>Nilima Khanam</li>
+                    </ol>
+                </div>
+
+                <div class="about-card" style="margin-top:12px;">
+                    <h4 style="color:var(--primary-green); font-size:0.96rem; margin-bottom:6px;">Info Websites</h4>
+                    <p style="font-size:0.8rem; color:#6b7280; margin-bottom:8px;">Primary official portals and public sources referenced for information in this app:</p>
+                    <ul style="margin:0; padding-left:18px; font-size:0.88rem; color:#374151; line-height:1.8;">
+                        <li>Bangladesh National Portal (Kachua Upazila)</li>
+                        <li>13 No. Purba Bitara Union Portal</li>
+                        <li>Bangladesh Fire Service &amp; Civil Defence</li>
+                        <li>Bangladesh Police (Kachua Station)</li>
+                        <li>DGHS Health Facility Registry</li>
+                        <li>Education Board Results &amp; Alljobs by Teletalk</li>
+                        <li>Google News</li>
+                        <li>Aladhan Prayer Times &amp; Open-Meteo Weather</li>
+                    </ul>
                 </div>
             `
         };
-
 
         featureData.aboutVillage = {
             title: "গ্রাম সম্পর্কে",
@@ -5584,6 +5719,17 @@
                             </div>
                             <span>›</span>
                         </div>` : ""}
+                        ${!isGuestMode && currentUser ? `
+                        <div class="settings-item" onclick="handleSwitchAccount()">
+                            <div class="settings-item-left">
+                                <div class="settings-icon">🔄</div>
+                                <div>
+                                    <div class="settings-title">অ্যাকাউন্ট পরিবর্তন করুন (Switch Account)</div>
+                                    <div class="settings-desc">অন্য একটি অ্যাকাউন্টে নিরাপদে লগইন করুন</div>
+                                </div>
+                            </div>
+                            <span>›</span>
+                        </div>` : ""}
                         <div class="settings-item danger" onclick="handleLogout()">
                             <div class="settings-item-left">
                                 <div class="settings-icon">🚪</div>
@@ -5743,6 +5889,7 @@
                                 <button class="btn-primary" style="background:#a81c1c; margin-top:8px;" onclick="handleLogout()">লগআউট করুন</button>
                            </div>`
                     }
+                    ${!isGuestMode && currentUser ? `<button type="button" class="btn-secondary-outline" style="margin-top:12px;" onclick="handleSwitchAccount()">🔄 অন্য অ্যাকাউন্টে সুইচ করুন</button>` : ""}
                 `;
                 detailView.classList.add("active");
                 return;
@@ -8399,6 +8546,162 @@
         window.updatePwCounter = updatePwCounter;
         window.handleForgotPassword = handleForgotPassword;
         window.handleForgotId = handleForgotId;
+
+        // === v2026.4: Safe Switch Account (passwordless quick-pick list, ZERO passwords stored) ===
+        const SAVED_ACCOUNTS_KEY = "baichara_saved_accounts";
+
+        function getSavedAccountsList() {
+            try {
+                const raw = localStorage.getItem(SAVED_ACCOUNTS_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveAccountToQuickList(user, profile) {
+            if (!user || isGuestMode) return;
+            const p = profile || {};
+            const identifier = (p.phone || p.email || user.email || "").trim();
+            if (!identifier) return;
+            const name = (p.name || identifier.split("@")[0] || "সদস্য").trim();
+            try {
+                let list = getSavedAccountsList().filter(a => a && a.uid !== user.uid && a.identifier !== identifier);
+                list.unshift({
+                    uid: user.uid,
+                    name,
+                    identifier,
+                    lastUsed: Date.now()
+                });
+                list = list.slice(0, 5);
+                localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(list));
+            } catch (_) {}
+        }
+
+        function removeSavedAccount(identifier, ev) {
+            if (ev && ev.stopPropagation) ev.stopPropagation();
+            try {
+                const list = getSavedAccountsList().filter(a => a && a.identifier !== identifier);
+                localStorage.setItem(SAVED_ACCOUNTS_KEY, JSON.stringify(list));
+            } catch (_) {}
+            renderSavedAccountsList();
+        }
+
+        function pickSavedAccount(identifier) {
+            toggleAuthMode("login");
+            const idInput = document.getElementById("loginIdentifier");
+            const pwInput = document.getElementById("loginPassword");
+            if (idInput) idInput.value = identifier;
+            if (pwInput) {
+                pwInput.value = "";
+                pwInput.focus();
+            }
+            showToast("পাসওয়ার্ড দিয়ে লগইন করুন।");
+        }
+
+        function renderSavedAccountsList() {
+            const box = document.getElementById("savedAccountsContainer");
+            if (!box) return;
+            const list = getSavedAccountsList();
+            if (!list.length) {
+                box.style.display = "none";
+                box.innerHTML = "";
+                return;
+            }
+            box.style.display = "block";
+            box.innerHTML = `<div class="saved-accounts-title">পূর্বে লগইন করা অ্যাকাউন্ট (নিরাপদ তালিকা)</div>` +
+                list.map(acc => {
+                    const safeId = escapeHTML(acc.identifier || "");
+                    const safeName = escapeHTML(acc.name || "সদস্য");
+                    const initial = escapeHTML((acc.name || "ব").charAt(0));
+                    const jsId = String(acc.identifier || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                    return `
+                        <div class="saved-account-row">
+                            <div class="saved-account-main" onclick="pickSavedAccount('${jsId}')">
+                                <div class="saved-account-avatar">${initial}</div>
+                                <div style="min-width:0;">
+                                    <div class="saved-account-name">${safeName}</div>
+                                    <div class="saved-account-id">${safeId}</div>
+                                </div>
+                            </div>
+                            <button type="button" class="saved-account-remove" title="তালিকা থেকে সরান" onclick="removeSavedAccount('${jsId}', event)">✕</button>
+                        </div>
+                    `;
+                }).join("");
+        }
+
+        async function handleSwitchAccount() {
+            if (currentUser && currentUserProfile) {
+                saveAccountToQuickList(currentUser, currentUserProfile);
+            }
+            if (currentUser && db) {
+                try {
+                    await updateDoc(doc(db, "users", currentUser.uid), {
+                        online: false,
+                        lastSeen: serverTimestamp()
+                    });
+                } catch (_) {}
+            }
+            const detailView = document.getElementById("detailView");
+            if (detailView) detailView.classList.remove("active");
+            if (auth) {
+                try { await signOut(auth); } catch (_) {}
+            }
+            isGuestMode = false;
+            document.getElementById("mainApp").style.display = "none";
+            document.getElementById("authScreen").style.display = "flex";
+            toggleAuthMode("login");
+            renderSavedAccountsList();
+            showToast("অন্য অ্যাকাউন্টে প্রবেশ করতে তালিকা থেকে বেছে নিন বা নতুন আইডি দিন।");
+        }
+
+        // Render saved list once on initial load
+        setTimeout(() => { try { renderSavedAccountsList(); } catch (_) {} }, 150);
+
+        window.handleSwitchAccount = handleSwitchAccount;
+        window.pickSavedAccount = pickSavedAccount;
+        window.removeSavedAccount = removeSavedAccount;
+        window.renderSavedAccountsList = renderSavedAccountsList;
+
+
+        // === v2026.5: Live Total Registered Users Counter ===
+        let totalUsersCountUnsub = null;
+
+        function updateHeroUserCountDisplay(count) {
+            const el = document.getElementById("heroUserCountNum");
+            if (!el) return;
+            const n = Number(count);
+            if (!isNaN(n) && n >= 0) {
+                el.textContent = toBanglaDigits(n);
+                try { localStorage.setItem("baichara_total_users_count", String(n)); } catch (_) {}
+            }
+        }
+
+        function startTotalUsersCounterListener() {
+            // Instant cached value first
+            try {
+                const cached = localStorage.getItem("baichara_total_users_count");
+                if (cached !== null) updateHeroUserCountDisplay(cached);
+            } catch (_) {}
+
+            if (totalUsersCountUnsub) return;
+            if (typeof db === "undefined" || !db || typeof onSnapshot !== "function" || typeof collection !== "function") return;
+            try {
+                totalUsersCountUnsub = onSnapshot(collection(db, "users"), (snapshot) => {
+                    updateHeroUserCountDisplay(snapshot.size);
+                }, (err) => {
+                    console.warn("Total users counter listener error:", err);
+                });
+            } catch (e) {
+                console.warn("Total users counter failed:", e);
+            }
+        }
+
+        // Start once DOM & Firebase settle
+        setTimeout(() => { try { startTotalUsersCounterListener(); } catch (_) {} }, 900);
+        window.startTotalUsersCounterListener = startTotalUsersCounterListener;
+
         window.fillLoginIdentifier = fillLoginIdentifier;
         window.openLocationSelectScreen = openLocationSelectScreen;
         window.closeLocationSelectModal = closeLocationSelectModal;
