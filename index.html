@@ -2992,6 +2992,35 @@
 .svg-card-icon.heritage { background: linear-gradient(135deg, #dcfce7, #bbf7d0); border: 1px solid #16a34a; }
 
 /* Islamic Mode Page */
+.detail-header.hidden-cf-header {
+    display: none !important;
+}
+.cf-hdr-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cf-hdr-back-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #0f172a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+    line-height: 1;
+}
+.cf-hdr-back-btn:active {
+    transform: scale(0.94);
+    background: #e2e8f0;
+}
 .detail-header.islamic-theme {
     background: linear-gradient(135deg, #064e3b, #047857) !important;
     border-bottom: 2px solid #d4af37;
@@ -6645,6 +6674,7 @@
 
             detailHeader.classList.remove("liberation-theme");
             detailHeader.classList.remove("islamic-theme");
+            detailHeader.classList.remove("hidden-cf-header");
 
             if (membersUnsubscribe) {
                 membersUnsubscribe();
@@ -6870,11 +6900,15 @@
                 return;
             }
             if (key === "community") {
+                detailHeader.classList.add("hidden-cf-header");
                 detailTitle.textContent = "Community Feed";
                 detailBody.innerHTML = `
                     <div class="cf-gradient-bg">
                     <div class="cf-top-header">
-                        <div class="cf-brand-title">Community Feed</div>
+                        <div class="cf-hdr-left">
+                            <button type="button" class="cf-hdr-back-btn" onclick="closeFeature()" aria-label="Back">←</button>
+                            <div class="cf-brand-title">Community Feed</div>
+                        </div>
                         <div class="cf-hdr-avatar" onclick="openFeature('profile')" title="My Profile">
                             ${getAvatarInnerHtml(currentUserProfile?.name || "U", currentUserProfile?.photoURL || "")}
                         </div>
@@ -7025,6 +7059,7 @@
         }
 
         function closeFeature(fromPopState) {
+            try { document.getElementById("detailHeader")?.classList.remove("hidden-cf-header"); } catch (_) {}
             const detailView = document.getElementById("detailView");
             const wasOpen = detailView.classList.contains("active");
 
@@ -11455,6 +11490,7 @@
         }
 
         function openAllStoriesPage() {
+            try { document.getElementById("detailHeader")?.classList.remove("hidden-cf-header"); } catch (_) {}
             const detailBody = document.getElementById("detailBody");
             const detailTitle = document.getElementById("detailTitle");
             if (!detailBody) return;
